@@ -37,87 +37,73 @@
 
         <section class="page-content section-spacing">
           <div class="container calendar-page-shell">
-            <div class="calendar-layout">
-              <aside class="calendar-panel compact-calendar" aria-label="Event calendar month view">
+            <div class="calendar-top-grid">
+              <aside class="calendar-panel" aria-label="Event calendar month view">
                 <div class="calendar-header">
                   <div>
                     <span class="calendar-label">EVENTS</span>
-                    <h3>October 2025</h3>
+                    <h3 id="calendar-month-label">Month Year</h3>
                   </div>
-                  <div class="calendar-arrow">›</div>
+                  <div class="calendar-nav" aria-label="Month navigation">
+                    <button class="calendar-arrow" id="prev-month" type="button" aria-label="Previous month">‹</button>
+                    <button class="calendar-arrow" id="next-month" type="button" aria-label="Next month">›</button>
+                  </div>
                 </div>
 
-                <div class="calendar-days">
-                  <span>MON</span>
-                  <span>TUE</span>
-                  <span>WED</span>
-                  <span>THU</span>
-                  <span>FRI</span>
-                  <span>SAT</span>
-                  <span>SUN</span>
+                <div class="calendar-days" aria-hidden="true">
+                  <span>Mon</span>
+                  <span>Tue</span>
+                  <span>Wed</span>
+                  <span>Thu</span>
+                  <span>Fri</span>
+                  <span>Sat</span>
+                  <span>Sun</span>
                 </div>
 
-                <div class="calendar-grid compact-grid">
-                  <button class="day muted">27</button>
-                  <button class="day muted">28</button>
-                  <button class="day muted">29</button>
-                  <button class="day muted">30</button>
-                  <button class="day muted">1</button>
-                  <button class="day muted">2</button>
-                  <button class="day muted">3</button>
-                  <button class="day muted">4</button>
-                  <button class="day muted">5</button>
-                  <button class="day muted">6</button>
-                  <button class="day muted">7</button>
-                  <button class="day muted">8</button>
-                  <button class="day">9</button>
-                  <button class="day">10</button>
-                  <button class="day active">11</button>
-                  <button class="day">12</button>
-                  <button class="day">13</button>
-                  <button class="day">14</button>
-                  <button class="day">15</button>
-                  <button class="day">16</button>
-                  <button class="day">17</button>
-                  <button class="day">18</button>
-                  <button class="day active">19</button>
-                  <button class="day">20</button>
-                  <button class="day">21</button>
-                  <button class="day">22</button>
-                  <button class="day">23</button>
-                  <button class="day">24</button>
-                  <button class="day active">25</button>
-                  <button class="day">26</button>
-                  <button class="day">27</button>
-                  <button class="day">28</button>
-                  <button class="day">29</button>
-                  <button class="day">30</button>
-                  <button class="day muted">31</button>
-                </div>
+                <div class="calendar-grid" id="calendar-grid"></div>
               </aside>
 
-              <div class="upcoming-events-panel">
+              <aside class="upcoming-events-panel" aria-label="Latest events">
                 <div class="panel-header">
-                  <span>UPCOMING</span>
-                  <h3>Next Sessions</h3>
+                  <span>LATEST</span>
+                  <h3>Latest events</h3>
                 </div>
-
-                <div class="upcoming-list" id="upcoming-events-list"></div>
-              </div>
+                <div class="upcoming-list" id="upcoming-list"></div>
+              </aside>
             </div>
 
-            <div class="all-events-panel">
-              <div class="panel-header bottom-panel-header">
+            <section class="archive-section" aria-label="Event search and archive">
+              <div class="archive-header">
                 <span>ARCHIVE</span>
                 <h3>All ADA events</h3>
               </div>
 
-              <div class="reverse-marquee-wrap">
-                <div class="reverse-marquee-track" id="reverse-marquee-track" aria-label="All ADA Dance Club events"></div>
-              </div>
-            </div>
+                <div class="search-row">
+                  <label class="search-wrap" for="event-search">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 5.89 12.8l4.81 4.81 1.41-1.41-4.81-4.81A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
+                    <input id="event-search" type="search" placeholder="Search events..." aria-label="Search featured events" />
+                  </label>
+                  <button id="clear-search" class="clear-search hidden" type="button">Clear</button>
+                </div>
+
+                <div class="events-grid" id="events-grid"></div>
+
+                <div id="empty-state" class="empty-state hidden" aria-live="polite">
+                  <p>No events match “<span id="empty-query"></span>”.</p>
+                </div>
+
+                <div id="event-sentinel" class="event-sentinel" aria-hidden="true"></div>
+            </section>
           </div>
         </section>
+
+        <div id="event-modal" class="event-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-overlay" id="modal-overlay"></div>
+          <div class="modal-content">
+            <button id="modal-close" class="modal-close" type="button" aria-label="Close event details">&times;</button>
+            <div id="modal-body"></div>
+          </div>
+        </div>
       </main>
 
       <footer class="site-footer">
@@ -125,7 +111,6 @@
           <div class="footer-col">
             <h3>About</h3>
             <a href="about.html">About Us</a>
-            <a href="crew.html">Our Team</a>
             <a href="about.html">Our Mission</a>
           </div>
 

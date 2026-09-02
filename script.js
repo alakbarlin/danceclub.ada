@@ -1,116 +1,132 @@
 document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelectorAll('.nav-link');
 
-  const events = [
+  const eventData = [
     {
-      date: '2024-03-16',
+      id: 'club-fair-2024',
       title: 'Club Fair 2024',
-      short: 'Welcome-week energy with dance showcases and new member recruitment.',
-      venue: 'ADA University Courtyard',
+      date: '2024-03-16',
       image: 'https://images.unsplash.com/photo-1508700115892-45ecd05f2b3f?auto=format&fit=crop&w=900&q=80',
+      description: 'The first big welcome-back moment of the year, bringing fresh faces into the rhythm of ADA Dance Club with performance demos and all-campus energy.'
     },
     {
-      date: '2024-11-08',
+      id: 'victory-day-2024',
       title: 'Victory Day - 2024',
-      short: 'A celebration performance honoring pride, rhythm, and national spirit.',
-      venue: 'Main Stage • ADA Campus',
+      date: '2024-11-08',
       image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80',
+      description: 'A celebratory showcase rooted in pride, unity, and movement, honoring the spirit of the season with bold choreography and stage presence.'
     },
     {
+      id: 'adavision-2024-2025',
+      title: 'AdaVision - 2024-2025',
       date: '2024-12-15',
-      title: 'AdaVision',
-      short: 'A creative showcase blending choreography, music, and expressive movement.',
-      venue: 'Theatre Hall • ADA Center',
       image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=80',
+      description: 'A creative expression of choreography, music, and storytelling that brought together members across styles and levels.'
     },
     {
-      date: '2025-03-12',
+      id: 'club-fair-2025',
       title: 'Club Fair 2025',
-      short: 'The annual launch of new faces, fresh energy, and immersive dance sessions.',
-      venue: 'Student Plaza',
+      date: '2025-03-12',
       image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80',
+      description: 'The annual club launch filled with spark, choreography snippets, auditions, and a fresh burst of new energy for the season.'
     },
     {
-      date: '2025-04-20',
+      id: 'ada-birthday-2025',
       title: 'ADA Birthday 2025',
-      short: 'An anniversary celebration with a live rhythm set and member performances.',
-      venue: 'Main Hall • ADA Campus',
+      date: '2025-04-20',
       image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80',
+      description: 'An anniversary celebration blending dance, music, and community moments to mark another year of motion and belonging.'
     },
     {
-      date: '2025-05-17',
+      id: 'arshin-mal-alan-2025',
       title: 'Arshin Mal Alan 2025',
-      short: 'A theatrical dance presentation blending emotion, storytelling, and movement.',
-      venue: 'Academy Stage',
+      date: '2025-05-17',
       image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80',
+      description: 'A theatrical showcase that paired emotional storytelling with immersive choreography and expressive stage design.'
     },
     {
+      id: 'la-la-land-2025',
+      title: 'La la land 2025',
       date: '2025-06-09',
-      title: 'La la land',
-      short: 'A vibrant showcase inspired by cinematic energy, flow, and expressive motion.',
-      venue: 'Black Box Studio',
       image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80',
+      description: 'A cinematic-inspired dance performance filled with glossy movement, dramatic transitions, and crowd-pleasing energy.'
     },
     {
-      date: '2025-06-28',
+      id: 'victory-day-2025',
       title: 'Victory Day - 2025',
-      short: 'A striking stage performance built around unity, rhythm, and celebration.',
-      venue: 'Open-Air Stage',
+      date: '2025-06-28',
       image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80',
+      description: 'A bold and proud performance built around rhythm, discipline, and celebration of national spirit through movement.'
     },
     {
-      date: '2025-07-18',
+      id: 'just-dance-fest',
       title: 'Just Dance Fest',
-      short: 'A high-energy festival mixing freestyle sessions, team battles, and crowd moments.',
-      venue: 'Lounge Arena',
+      date: '2025-07-18',
       image: 'https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=900&q=80',
+      description: 'A collaborative dance festival mixing freestyle choreography, group numbers, and playful energy from the whole club.'
     },
     {
-      date: '2025-08-30',
+      id: 'adazzling-frost-fest',
       title: 'Adazzling Frost Fest',
-      short: 'A cool-season dance night full of sparkle, groove, and winter-themed visuals.',
-      venue: 'Night Hall',
+      date: '2025-08-30',
       image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80',
+      description: 'A cool-season night of glitter, rhythm, and cinematic visuals that gave the club a winter-glow atmosphere.'
     },
     {
-      date: '2025-09-20',
+      id: 'o-olmasin-bu-olsun',
       title: 'O Olmasin Bu Olsun',
-      short: 'A dramatic and emotional showcase centered on movement, expression, and identity.',
-      venue: 'Studio One',
+      date: '2025-09-20',
       image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80',
+      description: 'An expressive and emotional showcase exploring movement as a medium for atmosphere, tension, and identity.'
     },
     {
-      date: '2025-10-11',
+      id: 'winter-charity-fest',
       title: 'Winter Charity Fest',
-      short: 'A community-driven fundraiser combining dance, music, and giving back.',
-      venue: 'Community Hall',
+      date: '2025-10-11',
       image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80',
+      description: 'A winter fundraiser where rhythm met generosity, bringing together dance, music, and community-driven giving.'
     },
     {
-      date: '2025-10-19',
+      id: 'masterclass-kamran',
       title: 'MasterClass With Kamran Mammadov',
-      short: 'A master session focused on technique, performance presence, and rehearsal discipline.',
-      venue: 'Dance Lab',
+      date: '2025-10-19',
       image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80',
+      description: 'A high-value choreographic session focused on technique, movement quality, and performance confidence under expert guidance.'
     },
     {
-      date: '2025-10-25',
+      id: 'best-model-of-ada',
       title: 'Best Model of ADA',
-      short: 'A style and confidence showcase celebrating movement, posture, and creative flair.',
-      venue: 'Signature Stage',
+      date: '2025-10-25',
       image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80',
+      description: 'A movement and style event celebrating confidence, line, posture, and a sharp sense of stage identity.'
     },
     {
+      id: 'arshin-mal-alan-2026',
+      title: 'Arshin Mal Alan 2026 - Akademik Musiqili Teatr',
       date: '2026-04-17',
-      title: 'Arshin Mal Alan 2026 – Akademik Musiqili Teatr',
-      short: 'A major stage production bringing together dance, theatre, and music in one performance.',
-      venue: 'Akademik Musiqili Teatr',
       image: 'https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=900&q=80',
-    },
+      description: 'A major theatre-and-dance production bringing together musicality, storytelling, and expressive movement on a grand scale.'
+    }
   ];
 
-  const chronological = [...events].sort((a, b) => new Date(a.date) - new Date(b.date));
-  const reverseChronological = [...chronological].reverse();
+  const chronological = [...eventData].sort((a, b) => new Date(a.date) - new Date(b.date));
+  const latestFirst = [...chronological].reverse();
+  const selectedDefault = latestFirst[0] || eventData[0];
+  const state = {
+    query: '',
+    visibleCount: 8,
+    selectedEventId: selectedDefault.id,
+    activeMonth: new Date('2026-09-01')
+  };
+
+  const shortDateFormatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+  const longDateFormatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
+
+  const getFilteredEvents = () => {
+    const query = state.query.trim().toLowerCase();
+    return query ? latestFirst.filter((event) => event.title.toLowerCase().includes(query)) : latestFirst;
+  };
 
   const setActiveLink = () => {
     const sections = [...document.querySelectorAll('main section[id]')];
@@ -130,98 +146,286 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  const createEventCard = (event) => {
+  const selectEvent = (event) => {
+    state.selectedEventId = event.id;
+    state.activeMonth = new Date(event.date);
+    renderCalendar();
+    renderUpcoming();
+  };
+
+  const openEventModal = (event) => {
+    const modal = document.getElementById('event-modal');
+    const modalBody = document.getElementById('modal-body');
+    const date = longDateFormatter.format(new Date(event.date));
+
+    modalBody.innerHTML = `
+      <div class="modal-event-image" style="background-image: linear-gradient(180deg, rgba(17, 10, 26, 0.2), rgba(17, 10, 26, 0.72)), url('${event.image}')"></div>
+      <div class="modal-event-content">
+        <h2 id="modal-title">${event.title}</h2>
+        <div class="modal-event-meta">
+          <span>${date}</span>
+          <span>ADA Dance Club</span>
+        </div>
+        <p>${event.description}</p>
+      </div>
+    `;
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeEventModal = () => {
+    const modal = document.getElementById('event-modal');
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  };
+
+  const buildCard = (event) => {
     const article = document.createElement('article');
-    article.className = 'history-card';
+    article.className = 'history-card event-card';
     article.style.backgroundImage = `linear-gradient(180deg, rgba(255, 0, 127, 0.12), rgba(17, 10, 26, 0.72)), url('${event.image}')`;
+    article.setAttribute('tabindex', '0');
+    article.setAttribute('role', 'button');
+    article.setAttribute('aria-label', event.title);
 
     const overlay = document.createElement('div');
     overlay.className = 'card-overlay';
 
-    const date = document.createElement('span');
-    date.textContent = event.date.slice(0, 4) === '2026' ? '2026' : event.date.slice(0, 4);
+    const year = document.createElement('span');
+    year.textContent = new Date(event.date).getFullYear();
 
     const title = document.createElement('strong');
     title.textContent = event.title;
 
-    overlay.append(date, title);
+    overlay.appendChild(year);
+    overlay.appendChild(title);
     article.appendChild(overlay);
+
+    const handleClick = () => openEventModal(event);
+    article.addEventListener('click', handleClick);
+    article.addEventListener('keydown', (eventKey) => {
+      if (eventKey.key === 'Enter' || eventKey.key === ' ') {
+        eventKey.preventDefault();
+        handleClick();
+      }
+    });
+
     return article;
   };
 
-  const renderLegacyCarousel = () => {
-    const track = document.getElementById('legacy-marquee-track');
-    if (!track) return;
-
-    track.innerHTML = '';
-    const cards = events.map((event) => createEventCard(event));
-    cards.forEach((card) => track.appendChild(card));
-    cards.forEach((card) => track.appendChild(card.cloneNode(true)));
-  };
-
-  const renderAllEventsGrid = () => {
-    const grid = document.getElementById('all-events-grid');
-    if (!grid) return;
-
-    grid.innerHTML = '';
-    events.forEach((event) => {
-      grid.appendChild(createEventCard(event));
-    });
-  };
-
-  const formatShortDate = (dateString) => {
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(date).toUpperCase();
-  };
-
-  const renderUpcomingEvents = () => {
-    const list = document.getElementById('upcoming-events-list');
+  const renderUpcoming = () => {
+    const list = document.getElementById('upcoming-list');
     if (!list) return;
 
-    const upcoming = reverseChronological.slice(0, 4);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const upcoming = chronological.filter((event) => new Date(event.date) >= today).slice(0, 4);
+    const fallback = latestFirst.slice(0, 4);
+    const items = upcoming.length ? upcoming : fallback;
+
     list.innerHTML = '';
-
-    upcoming.forEach((event) => {
-      const item = document.createElement('div');
+    items.forEach((event) => {
+      const item = document.createElement('button');
+      item.type = 'button';
       item.className = 'upcoming-item';
-      item.dataset.date = event.date;
-
-      const datePill = document.createElement('div');
-      datePill.className = 'date-pill';
-      datePill.textContent = formatShortDate(event.date);
-
-      const content = document.createElement('div');
-      content.className = 'event-copy';
-
-      const title = document.createElement('h4');
-      title.textContent = event.title;
-
-      const meta = document.createElement('p');
-      meta.textContent = `${event.venue}`;
-
-      content.append(title, meta);
-      item.append(datePill, content);
+      item.innerHTML = `
+        <span class="date-pill">${shortDateFormatter.format(new Date(event.date))}</span>
+        <span class="event-copy">
+          <strong>${event.title}</strong>
+          <small>${event.description}</small>
+        </span>
+      `;
+      item.addEventListener('click', () => openEventModal(event));
       list.appendChild(item);
     });
   };
 
-  const renderReverseMarquee = () => {
-    const track = document.getElementById('reverse-marquee-track');
-    if (!track) return;
+  const renderCalendarGrid = (gridId, monthLabelId) => {
+    const monthLabel = document.getElementById(monthLabelId);
+    if (monthLabel) {
+      monthLabel.textContent = monthFormatter.format(state.activeMonth);
+    }
 
-    track.innerHTML = '';
-    const repeated = [...reverseChronological, ...reverseChronological];
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
 
-    repeated.forEach((event) => {
-      const card = createEventCard(event);
-      track.appendChild(card);
+    grid.innerHTML = '';
+
+    const year = state.activeMonth.getFullYear();
+    const month = state.activeMonth.getMonth();
+    const firstDayOfMonth = new Date(year, month, 1);
+    const dayOfWeek = (firstDayOfMonth.getDay() + 6) % 7;
+    const gridStart = new Date(firstDayOfMonth);
+    gridStart.setDate(firstDayOfMonth.getDate() - dayOfWeek);
+
+    const eventLookup = new Map();
+    eventData.forEach((event) => {
+      const key = new Date(event.date).toISOString().slice(0, 10);
+      eventLookup.set(key, event);
+    });
+
+    for (let index = 0; index < 42; index += 1) {
+      const date = new Date(gridStart);
+      date.setDate(gridStart.getDate() + index);
+
+      const button = document.createElement('button');
+      const isoDate = date.toISOString().slice(0, 10);
+      const eventForDate = eventLookup.get(isoDate);
+
+      button.type = 'button';
+      button.className = 'calendar-day';
+      button.textContent = date.getDate();
+
+      if (date.getMonth() !== month) {
+        button.classList.add('muted');
+      }
+
+      if (eventForDate) {
+        button.classList.add('has-event');
+      }
+
+      if (eventForDate && eventForDate.id === state.selectedEventId) {
+        button.classList.add('selected');
+      }
+
+      if (eventForDate) {
+        button.addEventListener('click', () => openEventModal(eventForDate));
+      }
+
+      grid.appendChild(button);
+    }
+  };
+
+  const renderCalendar = () => {
+    renderCalendarGrid('calendar-grid', 'calendar-month-label');
+    renderCalendarGrid('home-calendar-grid', 'home-calendar-month-label');
+  };
+
+  const renderGrid = () => {
+    const grid = document.getElementById('events-grid');
+    const emptyState = document.getElementById('empty-state');
+    const emptyQuery = document.getElementById('empty-query');
+    if (!grid || !emptyState || !emptyQuery) return;
+
+    const matches = getFilteredEvents();
+    const itemsToRender = state.query.trim() ? matches : matches.slice(0, state.visibleCount);
+
+    if (!matches.length) {
+      grid.classList.add('hidden');
+      emptyState.classList.remove('hidden');
+      emptyQuery.textContent = state.query.trim();
+      return;
+    }
+
+    grid.classList.remove('hidden');
+    emptyState.classList.add('hidden');
+    grid.innerHTML = '';
+
+    itemsToRender.forEach((event) => {
+      grid.appendChild(buildCard(event));
     });
   };
 
-  setActiveLink();
-  renderLegacyCarousel();
-  renderAllEventsGrid();
-  renderUpcomingEvents();
-  renderReverseMarquee();
-  window.addEventListener('scroll', setActiveLink, { passive: true });
+  const setupSearch = () => {
+    const searchInput = document.getElementById('event-search');
+    const clearButton = document.getElementById('clear-search');
+
+    if (!searchInput || !clearButton) return;
+
+    const syncClearButton = () => {
+      clearButton.classList.toggle('hidden', !searchInput.value.trim());
+    };
+
+    searchInput.addEventListener('input', (event) => {
+      state.query = event.target.value;
+      state.visibleCount = 8;
+      renderGrid();
+      syncClearButton();
+    });
+
+    clearButton.addEventListener('click', () => {
+      state.query = '';
+      searchInput.value = '';
+      state.visibleCount = 8;
+      renderGrid();
+      syncClearButton();
+      searchInput.focus();
+    });
+
+    syncClearButton();
+  };
+
+  const setupInfiniteScroll = () => {
+    const sentinel = document.getElementById('event-sentinel');
+    const grid = document.getElementById('events-grid');
+    if (!sentinel || !grid) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (!entry.isIntersecting || state.query.trim()) {
+        return;
+      }
+
+      const matches = getFilteredEvents();
+      if (state.visibleCount < matches.length) {
+        state.visibleCount = Math.min(state.visibleCount + 4, matches.length);
+        renderGrid();
+      }
+    }, { rootMargin: '200px 0px' });
+
+    observer.observe(sentinel);
+  };
+
+  const setupMonthControls = () => {
+    const prevButton = document.getElementById('prev-month');
+    const nextButton = document.getElementById('next-month');
+
+    if (!prevButton || !nextButton) return;
+
+    prevButton.addEventListener('click', () => {
+      const nextMonth = new Date(state.activeMonth);
+      nextMonth.setMonth(state.activeMonth.getMonth() - 1);
+      state.activeMonth = nextMonth;
+      renderCalendar();
+    });
+
+    nextButton.addEventListener('click', () => {
+      const nextMonth = new Date(state.activeMonth);
+      nextMonth.setMonth(state.activeMonth.getMonth() + 1);
+      state.activeMonth = nextMonth;
+      renderCalendar();
+    });
+  };
+
+  const setupModalHandlers = () => {
+    const modal = document.getElementById('event-modal');
+    const closeButton = document.getElementById('modal-close');
+    const overlay = document.getElementById('modal-overlay');
+
+    if (!modal || !closeButton || !overlay) return;
+
+    closeButton.addEventListener('click', closeEventModal);
+    overlay.addEventListener('click', closeEventModal);
+
+    modal.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeEventModal();
+      }
+    });
+  };
+
+  const init = () => {
+    renderUpcoming();
+    renderCalendar();
+    renderGrid();
+    setupSearch();
+    setupInfiniteScroll();
+    setupMonthControls();
+    setupModalHandlers();
+    setActiveLink();
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+  };
+
+  init();
 });
+
